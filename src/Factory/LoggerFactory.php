@@ -15,29 +15,12 @@ use Symfony\Component\Uid\Uuid;
 
 final class LoggerFactory implements LoggerFactoryInterface
 {
-    /**
-     * @var string
-     */
     private string $path = '';
-
-    /**
-     * @var Level
-     */
     private Level $level;
-
-    /**
-     * @var array<mixed>
-     */
     private array $handler = [];
-
-    /**
-     * @var LoggerInterface|null
-     */
     private ?LoggerInterface $testLogger = null;
 
     /**
-     * The constructor.
-     *
      * @param array<mixed> $settings Logger settings.
      */
     public function __construct(array $settings)
@@ -51,13 +34,6 @@ final class LoggerFactory implements LoggerFactoryInterface
         }
     }
 
-    /**
-     * Create Logger instance.
-     *
-     * @param string|null $name Logger file name
-     *
-     * @return LoggerInterface
-     */
     public function createLogger(string|null $name = null): LoggerInterface
     {
         if ($this->testLogger) {
@@ -75,13 +51,6 @@ final class LoggerFactory implements LoggerFactoryInterface
         return $logger;
     }
 
-    /**
-     * Add handler.
-     *
-     * @param HandlerInterface $handler Handler
-     *
-     * @return self
-     */
     public function addHandler(HandlerInterface $handler): self
     {
         $this->handler[] = $handler;
@@ -89,14 +58,6 @@ final class LoggerFactory implements LoggerFactoryInterface
         return $this;
     }
 
-    /**
-     * Add file handler.
-     *
-     * @param string $filename  Filename.
-     * @param Level|null $level Monolog log level.
-     *
-     * @return self
-     */
     public function addFileHandler(string $filename, ?Level $level = null): self
     {
         $filename = sprintf("%s/%s", $this->path, $filename);
@@ -110,13 +71,6 @@ final class LoggerFactory implements LoggerFactoryInterface
         return $this;
     }
 
-    /**
-     * Add console handler.
-     *
-     * @param Level|null $level Monolog log level
-     *
-     * @return self
-     */
     public function addConsoleHandler(?Level $level = null): self
     {
         $streamHandler = new StreamHandler('php://stdout', $level ?? $this->level);
