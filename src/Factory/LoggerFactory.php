@@ -17,6 +17,7 @@ final class LoggerFactory implements LoggerFactoryInterface
 {
     private string $path = '';
     private Level $level;
+    /** @var array<string|int, mixed> $handler */
     private array $handler = [];
     private ?LoggerInterface $testLogger = null;
 
